@@ -23,7 +23,7 @@ jobs:
       - name: 🔧 Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: 'latest'
+          node-version: '^26.13.0'
 
       - name: 🔧 Set up Go 1.22.6
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
@@ -58,6 +58,7 @@ jobs:
         if: ${{ steps.get-next-version.outputs.new-release-published == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ steps.get-next-version.outputs.new-release-version }}
         run: |
           npx semantic-release && \
-          GOPROXY=proxy.golang.org go list -m github.com/meza/curseforge-fingerprint-go@v${{ steps.go.outputs.new-release-version }}
+          GOPROXY=proxy.golang.org go list -m "github.com/meza/curseforge-fingerprint-go@v$RELEASE_VERSION"

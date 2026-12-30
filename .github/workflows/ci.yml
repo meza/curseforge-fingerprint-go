@@ -58,6 +58,7 @@ jobs:
         if: ${{ steps.get-next-version.outputs.new-release-published == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ steps.get-next-version.outputs.new-release-version }}
         run: |
           npx semantic-release && \
-          GOPROXY=proxy.golang.org go list -m github.com/meza/curseforge-fingerprint-go@v${{ steps.go.outputs.new-release-version }}
+          GOPROXY=proxy.golang.org go list -m "github.com/meza/curseforge-fingerprint-go@v$RELEASE_VERSION"
